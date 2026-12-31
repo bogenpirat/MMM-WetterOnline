@@ -260,3 +260,25 @@
 .mmm-wetteronline-tiny-font {
   font-size: 50%;
 }
+
+/* UV-Index Anzeige */
+
+.uv-low {
+  color: #0b0;
+}
+
+.uv-moderate {
+  color: #e5b800;
+}
+
+.uv-high {
+  color: #f80;
+}
+
+.uv-very-high {
+  color: red;
+}
+
+.uv-extreme {
+  color: #9b00a5;
+}

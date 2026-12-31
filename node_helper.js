@@ -90,6 +90,7 @@ module.exports = NodeHelper.create({
 				high: Math.round(dailyForecast["temperature"]["max"]["air"]),
 				low: Math.round(dailyForecast["temperature"]["min"]["air"]),
 				pop: Math.round(dailyForecast["precipitation"]["probability"] * 100),
+				uvIndex: Math.round(dailyForecast["uv_index"]["value"]),
 				// dirty hack - sunrise is usually ON the day (b/c offsets)
 				day_time_label: new Date(dailyForecast["sun"]["rise"]).toLocaleDateString(
 					this.config.locale != null ? this.config.locale : new Intl.NumberFormat().resolvedOptions().locale,

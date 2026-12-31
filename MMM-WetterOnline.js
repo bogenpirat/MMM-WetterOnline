@@ -16,6 +16,7 @@ Module.register("MMM-WetterOnline", {
 		updateIntervalMins: 5,
 		userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
 		showSunHours: false,
+		showUVIndex: false,
 		showAirPressure: null,
 		hideCurrentConditions: false
 	},
@@ -86,6 +87,32 @@ Module.register("MMM-WetterOnline", {
 					if (this.config.showSunHours === true) {
 						dailyEntriesHtml += `<span class="logo-container"><img class="legend-logo" src="${this.file("assets/sun-svgrepo-com.svg")}" /> ${this.weatherData.dailies[i].sunhours}</span>`;
 						dailyEntriesHtml += "<br />";
+					}
+					// UV-Index anzeigen
+					if (
+						this.config.showUVIndex === true &&
+						this.weatherData.dailies[i].uvIndex !== null &&
+						this.weatherData.dailies[i].uvIndex !== undefined
+					) {
+						const uv = Number(this.weatherData.dailies[i].uvIndex);
+
+						if (Number.isFinite(uv)) {
+							let uvLevel = "low";
+
+							if (uv >= 11) {
+								uvLevel = "extreme";
+							} else if (uv >= 8) {
+								uvLevel = "very-high";
+							} else if (uv >= 6) {
+								uvLevel = "high";
+							} else if (uv >= 3) {
+								uvLevel = "moderate";
+							}
+
+							dailyEntriesHtml +=
+								`<span class="logo-container"><img class="legend-logo" src="${this.file("assets/uv-index-alt-svgrepo-com.svg")}" /> <span class="uv-${uvLevel}">${uv}</span></span>`;
+							dailyEntriesHtml += "<br />";
+						}
 					}
 					dailyEntriesHtml += `<span class="temp-${this.weatherData.dailies[i].high} logo-container"><img class="legend-logo inverted" src="${this.file("assets/high-temperature.svg")}" /> ${this.weatherData.dailies[i].high}</span>`;
 					dailyEntriesHtml += "<br />";
