@@ -9,6 +9,7 @@ Module.register("MMM-WetterOnline", {
 	defaults: {
 		useHeader: true,
 		header: "",
+		locale: null,
 		city: "new-york",
 		width: "400px",
 		daysTrend: 4,
@@ -38,6 +39,7 @@ Module.register("MMM-WetterOnline", {
 			self.sendSocketNotification("WETTERONLINE_REFRESH", payload);
 		}, this.config.updateIntervalMins * 60 * 1000);
 		self.sendSocketNotification("WETTERONLINE_REFRESH", payload);
+		self.sendSocketNotification("WETTERONLINE_CONFIG", this.config);
 	},
 
 	getDom() {

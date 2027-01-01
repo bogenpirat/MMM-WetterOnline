@@ -6,6 +6,9 @@ module.exports = NodeHelper.create({
 		if (notification === "WETTERONLINE_REFRESH") {
 			await this.updateWOTrend(payload.city, payload.userAgent);
 		}
+		if (notification === "WETTERONLINE_CONFIG") {
+			this.config = payload;
+		}
 	},
 
 	async updateWOTrend(city, userAgent) {
@@ -88,7 +91,10 @@ module.exports = NodeHelper.create({
 				low: Math.round(dailyForecast["temperature"]["min"]["air"]),
 				pop: Math.round(dailyForecast["precipitation"]["probability"] * 100),
 				// dirty hack - sunrise is usually ON the day (b/c offsets)
-				day_time_label: new Date(dailyForecast["sun"]["rise"]).toLocaleDateString(new Intl.NumberFormat().resolvedOptions().locale, { weekday: "short" }),
+				day_time_label: new Date(dailyForecast["sun"]["rise"]).toLocaleDateString(
+					this.config.locale != null ? this.config.locale : new Intl.NumberFormat().resolvedOptions().locale,
+					{ weekday: "short" }
+				),
 				sunhours: Math.round(dailyForecast["sun"]["duration"]["absolute"]),
 				air_pressure: {
 					hpa: Math.round(dailyForecast["air_pressure"]["hpa"]),

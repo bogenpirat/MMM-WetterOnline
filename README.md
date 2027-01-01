@@ -61,6 +61,7 @@ All options are optional so the module works out of the box.
 
 | Option                 | Description
 |----------------------- |-----------
+| `locale`               | Set your locale (like `de-DE`) to display the days of the week. <br><br>**Type:** `String`<br>**Default:** `null`
 | `city`                 | Weather station string for data. This derives from the URL from wetteronline.de that displays your trend data. Ideally, you should go to [WetterOnline](https://www.wetteronline.de/), search for your city (or use geolocation) and then copy the relevant bit out of the resulting url, e.g. `reykjavik` from `https://www.wetteronline.de/wetter/reykjavik`<br><br>**Type:** `String`<br>**Default:** `new-york`
 | `width`                | Width of the displayed module data. <br><br>**Type:** `HTML width attribute`<br>**Default:** `400px`
 | `daysTrend`            | Amount of upcoming days to display in the weather trend. This goes up to 16, where the first is the current day, the second is tomorrow and so on.<br><br>**Type:** `Number`<br>**Default:** `4`
